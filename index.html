@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schmitz — Bar · Metzgerei · Salon · Köln</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080A0C;
+    --bg2: #0C0E10;
+    --bg3: #101214;
+    --surface: #141618;
+    --border: rgba(80,160,200,0.14);
+    --blue: #3A8CB0;
+    --blue2: #5AAAD0;
+    --rose: #C05070;
+    --cream: #E8E0D0;
+    --text: #B0B8C0;
+    --muted: #586068;
+    --white: #F0EEE8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.8rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(8,10,12,0.97); backdrop-filter: blur(20px);
+    padding: 1rem 4rem; border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; color: var(--white); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; }
+  .nav-sub { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--text); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--blue2); }
+  .nav-cta { background: transparent; border: 1px solid var(--blue); color: var(--blue2); padding: 0.6rem 1.8rem; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; font-family: 'DM Sans', sans-serif; }
+  .nav-cta:hover { background: var(--blue); color: var(--bg); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(58,140,176,0.09) 0%, transparent 50%),
+      radial-gradient(ellipse at 20% 80%, rgba(192,80,112,0.07) 0%, transparent 45%),
+      linear-gradient(140deg, #080A0C, #0C0E10, #080A0C);
+  }
+  /* Belgian Quarter grid */
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image:
+      linear-gradient(rgba(90,170,208,1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(90,170,208,1) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  /* Big number watermark */
+  .hero-wm {
+    position: absolute; left: -2%;
+    top: 50%; transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 50vw; font-weight: 700;
+    color: rgba(58,140,176,0.03);
+    line-height: 1; pointer-events: none;
+    user-select: none;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 4rem; padding-top: 8rem;
+    max-width: 1300px; width: 100%;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue2); }
+  .eyebrow-text { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(6rem, 14vw, 14rem);
+    font-weight: 300; line-height: 0.9;
+    color: var(--white); letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+  .hero-bottom {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem; align-items: end;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .hero-bottom-desc { font-size: 0.9rem; color: var(--text); line-height: 1.85; font-weight: 300; }
+  .hero-bottom-meta { text-align: center; }
+  .hero-meta-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--blue2); font-weight: 600; line-height: 1; }
+  .hero-meta-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+  .hero-bottom-cta { text-align: right; display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-end; }
+  .btn-primary { background: var(--blue); color: var(--bg); padding: 0.85rem 2.2rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; font-weight: 500; transition: all 0.3s; font-family: 'DM Sans', sans-serif; display: inline-block; }
+  .btn-primary:hover { background: var(--blue2); }
+  .btn-ghost { border: 1px solid rgba(200,210,220,0.2); color: var(--cream); padding: 0.85rem 2.2rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; font-family: 'DM Sans', sans-serif; display: inline-block; }
+  .btn-ghost:hover { border-color: var(--blue); color: var(--blue2); }
+
+  /* SECTIONS */
+  section { padding: 7rem 4rem; }
+  .section-tag { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--blue); margin-bottom: 1rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 4vw, 3.8rem); font-weight: 300; color: var(--white); line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.01em; }
+  .section-title .italic { font-style: italic; }
+  .section-sub { font-size: 0.95rem; color: var(--muted); max-width: 560px; line-height: 1.85; font-weight: 300; }
+  .divider { width: 40px; height: 1px; background: var(--blue); margin: 2rem 0; }
+
+  /* VIER WELTEN */
+  .welten { background: var(--bg2); border-top: 1px solid var(--border); }
+  .welten-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px; margin-top: 3rem;
+  }
+  .welt-card {
+    background: var(--surface); padding: 3rem 2rem;
+    border-top: 2px solid transparent;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .welt-card:hover { border-top-color: var(--blue2); background: #181A1C; }
+  .welt-num { font-family: 'Cormorant Garamond', serif; font-size: 0.72rem; letter-spacing: 0.2em; color: var(--muted); margin-bottom: 1.5rem; }
+  .welt-icon { font-size: 2rem; margin-bottom: 1.2rem; display: block; }
+  .welt-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--white); font-weight: 300; margin-bottom: 0.5rem; }
+  .welt-address { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 1rem; }
+  .welt-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.5rem; }
+  .welt-hours { font-size: 0.78rem; color: var(--cream); background: rgba(58,140,176,0.08); border: 1px solid rgba(58,140,176,0.2); padding: 0.4rem 0.8rem; display: inline-block; }
+
+  /* BAR SPEISEKARTE */
+  .bar-menu { background: var(--bg3); border-top: 1px solid var(--border); }
+  .bar-menu-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; max-width: 1200px; margin: 0 auto; align-items: start; }
+  .menu-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .menu-col-title { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--blue2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+  .dish { padding: 0.75rem 0; border-bottom: 1px solid rgba(80,160,200,0.07); }
+  .dish:last-child { border-bottom: none; }
+  .dish-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .dish-name { font-size: 0.88rem; color: var(--cream); }
+  .dish-price { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--blue); white-space: nowrap; }
+  .dish-desc { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+
+  /* BELGISCHES VIERTEL */
+  .viertel { background: var(--bg2); border-top: 1px solid var(--border); }
+  .viertel-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; max-width: 1200px; margin: 0 auto; align-items: center; }
+  .viertel-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-style: italic; font-weight: 300; color: var(--cream); line-height: 1.5; padding-left: 1.5rem; border-left: 2px solid var(--blue); margin: 2rem 0; }
+  .viertel-features { display: flex; flex-direction: column; gap: 1.5px; margin-top: 2rem; }
+  .viertel-feature { background: var(--surface); padding: 1.5rem 2rem; display: flex; gap: 1.2rem; align-items: flex-start; }
+  .viertel-feature-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .viertel-feature h4 { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--white); margin-bottom: 0.2rem; }
+  .viertel-feature p { font-size: 0.81rem; color: var(--muted); line-height: 1.6; }
+
+  /* ÖFFNUNGSZEITEN + KONTAKT */
+  .bottom { background: var(--bg); border-top: 1px solid var(--border); }
+  .bottom-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; max-width: 1200px; margin: 0 auto; }
+  .b-card { background: var(--surface); border: 1px solid var(--border); padding: 2.5rem; }
+  .b-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--blue2); margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+  .b-row { display: flex; justify-content: space-between; padding: 0.55rem 0; border-bottom: 1px solid rgba(80,160,200,0.07); font-size: 0.87rem; }
+  .b-row:last-child { border-bottom: none; }
+  .b-label { color: var(--muted); }
+  .b-value { color: var(--cream); text-align: right; }
+
+  footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 3rem 4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; color: var(--white); letter-spacing: 0.18em; text-transform: uppercase; }
+  .footer-copy { font-size: 0.76rem; color: var(--muted); line-height: 1.6; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; } nav.scrolled { padding: 0.8rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero-content { padding: 0 1.5rem; padding-top: 7rem; }
+    .hero-title { font-size: 5rem; }
+    .hero-bottom, .welten-grid, .menu-cols, .viertel-grid, .bottom-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .bar-menu-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div>
+    <a href="#" class="nav-logo">Schmitz</a>
+    <div class="nav-sub">Bar · Metzgerei · Salon · Coco</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#welten">Konzepte</a></li>
+    <li><a href="#bar">Bar & Essen</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="tel:+4922113289800" class="nav-cta">Reservierung</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-wm">S</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-dot"></div>
+      <div class="eyebrow-text">Belgisches Viertel · Aachener Straße · Köln</div>
+    </div>
+    <h1 class="hero-title">SCHMITZ</h1>
+    <div class="hero-bottom">
+      <p class="hero-bottom-desc">
+        Vier Welten unter einem Namen: Bar, Metzgerei, Salon und Coco. Das Schmitz-Universum ist das Herzstück des Belgischen Viertels — täglich geöffnet, immer lebendig, für alle Stimmungen.
+      </p>
+      <div>
+        <div class="hero-bottom-meta">
+          <div class="hero-meta-num">4</div>
+          <div class="hero-meta-label">Konzepte · 1 Adresse</div>
+        </div>
+        <div class="hero-bottom-meta" style="margin-top:1.5rem;">
+          <div class="hero-meta-num">tägl.</div>
+          <div class="hero-meta-label">Ab 09:00 Uhr</div>
+        </div>
+      </div>
+      <div class="hero-bottom-cta">
+        <a href="tel:+4922113289800" class="btn-primary">Bar reservieren</a>
+        <a href="#welten" class="btn-ghost">Alle Konzepte</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIER WELTEN -->
+<section class="welten" id="welten">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-tag">Das Universum</div>
+    <h2 class="section-title">Vier <span class="italic">Welten</span></h2>
+    <div class="welten-grid">
+      <div class="welt-card">
+        <div class="welt-num">01 / 04</div>
+        <span class="welt-icon">🍷</span>
+        <h3>Bar Schmitz</h3>
+        <div class="welt-address">Aachener Str. 34 · +49 221 132 898</div>
+        <p>Brasserie und Cocktailbar in einem. Frisch zubereitete Küche à la minute, hochwertige Weine, hausgemachtes Eis und Sorbets. Der Treffpunkt des Viertels.</p>
+        <div class="welt-hours">Tägl. 10:00 – ca. 23:00</div>
+      </div>
+      <div class="welt-card">
+        <div class="welt-num">02 / 04</div>
+        <span class="welt-icon">☕</span>
+        <h3>Salon Schmitz</h3>
+        <div class="welt-address">Aachener Str. 28 · +49 221 139 55 77</div>
+        <p>Café und Lounge im Stil der 1950er und 60er Jahre — dänische Designklassiker, deutsche Möbel, eine Atmosphäre, die man nicht vergisst. Für Frühstück bis Late Night.</p>
+        <div class="welt-hours">Tägl. 09:00 – Open End</div>
+      </div>
+      <div class="welt-card">
+        <div class="welt-num">03 / 04</div>
+        <span class="welt-icon">🥩</span>
+        <h3>Metzgerei Schmitz</h3>
+        <div class="welt-address">Aachener Str. 30 · +49 221 139 55 77</div>
+        <p>Pâtisserie, Café und Take-Away. Hausgemachte Spezialitäten, frische Catering-Angebote und die beste Auswahl an Feinkost im Belgischen Viertel.</p>
+        <div class="welt-hours">Tägl. 09:00 – ca. 24:00</div>
+      </div>
+      <div class="welt-card">
+        <div class="welt-num">04 / 04</div>
+        <span class="welt-icon">🎵</span>
+        <h3>COCO Schmitz</h3>
+        <div class="welt-address">Aachener Str. 28</div>
+        <p>Disco und Club im Untergeschoss. Konzerte, private Feiern und das beste Kölner Nachtleben — nur am Wochenende, immer ausverkauft.</p>
+        <div class="welt-hours">Fr & Sa ab 22:00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BAR SPEISEKARTE -->
+<section class="bar-menu" id="bar">
+  <div class="bar-menu-grid">
+    <div>
+      <div class="section-tag">Bar Schmitz</div>
+      <h2 class="section-title">Küche &<br><span class="italic">Cocktails</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">
+        In der Bar Schmitz wird frisch und à la minute gekocht. Die Küche ist ganzjährig geöffnet, die Karte wechselt saisonal. Dazu eine kuratierte Weinkarte und klassische wie moderne Cocktails.
+      </p>
+    </div>
+    <div class="menu-cols">
+      <div>
+        <div class="menu-col-title">Essen</div>
+        <div class="dish">
+          <div class="dish-row"><span class="dish-name">Steak Frites</span><span class="dish-price">€ 22</span></div>
+          <div class="dish-desc">Entrecôte, hausgemachte Sauce, Pommes</div>
+        </div>
+        <div class="dish">
+          <div class="dish-row"><span class="dish-name">Croque Monsieur</span><span class="dish-price">€ 12</span></div>
+          <div class="dish-desc">Schinken, Gruyère, Béchamel</div>
+        </div>
+        <div class="dish">
+          <div class="dish-row"><span class="dish-name">Salade Niçoise</span><span class="dish-price">€ 14</span></div>
+          <div class="dish-desc">Thunfisch, Ei, Oliven, Vinaigrette</div>
+        </div>
+        <div class="dish">
+          <div class="dish-row"><span class="dish-name">Hausgemachtes Eis</span><span class="dish-price">€ 6</span></div>
+          <div class="dish-desc">Saisonal, auch laktosefrei verfügbar</div>
+        </div>
+      </div>
+      <div>
+        <div class="menu-col-title">Trinken</div>
+        <div class="dish">
+          <div class="dish-row"><span class="dish-name">Negroni</span><span class="dish-price">€ 12</span></div>
+          <div class="dish-desc">Gin, Campari, Vermouth Rosso</div>
+        </div>
+        <div class="dish">
+          <div class="dish-row"><span class="dish-name">Aperol Spritz</span><span class="dish-price">€ 9</span></div>
+          <div class="dish-desc">Aperol, Prosecco, Soda, Orange</div>
+        </div>
+        <div class="dish">
+          <div class="dish-row"><span class="dish-name">Weinempfehlung</span><span class="dish-price">ab € 7</span></div>
+          <div class="dish-desc">Glas-Empfehlung, täglich wechselnd</div>
+        </div>
+        <div class="dish">
+          <div class="dish-row"><span class="dish-name">Kölsch vom Fass</span><span class="dish-price">€ 3.80</span></div>
+          <div class="dish-desc">0,2l · das einzig wahre Kölner Bier</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BELGISCHES VIERTEL -->
+<section class="viertel">
+  <div class="viertel-grid">
+    <div>
+      <div class="section-tag">Standort</div>
+      <h2 class="section-title">Das Belgische<br><span class="italic">Viertel</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">
+        Das Schmitz-Universum ist das Herzstück des Belgischen Viertels — dem kreativsten, lebhaftesten Stadtteil Kölns. Boutiquen, Galerien, Cafés und das beste Nachtleben der Stadt sind hier zu Hause.
+      </p>
+      <div class="viertel-quote">
+        „Das Schmitz ist nicht ein Ort in Köln — es ist Köln."
+      </div>
+    </div>
+    <div class="viertel-features">
+      <div class="viertel-feature">
+        <div class="viertel-feature-icon">📍</div>
+        <div>
+          <h4>Mitten im Viertel</h4>
+          <p>Aachener Straße 28–34, direkt im Herzen des Belgischen Viertels — fußläufig von überall im Innenstadtring erreichbar.</p>
+        </div>
+      </div>
+      <div class="viertel-feature">
+        <div class="viertel-feature-icon">🚇</div>
+        <div>
+          <h4>Perfekte Anbindung</h4>
+          <p>U-Bahn Moltkestraße oder Rudolfplatz (U1/U7/U12) — 3 Minuten Fußweg. Fahrrad-Abstellplätze direkt vor der Tür.</p>
+        </div>
+      </div>
+      <div class="viertel-feature">
+        <div class="viertel-feature-icon">🌟</div>
+        <div>
+          <h4>Kölner Institution</h4>
+          <p>Seit Jahrzehnten ist das Schmitz ein fester Bestandteil des Kölner Kulturlebens. Hier trifft sich das Viertel — morgens wie nachts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM -->
+<section class="bottom" id="kontakt">
+  <div class="bottom-grid">
+    <div class="b-card">
+      <div class="b-card-title">Bar Schmitz</div>
+      <div class="b-row"><span class="b-label">Adresse</span><span class="b-value">Aachener Str. 34, 50674 Köln</span></div>
+      <div class="b-row"><span class="b-label">Telefon</span><span class="b-value">+49 221 132 898</span></div>
+      <div class="b-row"><span class="b-label">Öffnungszeiten</span><span class="b-value">Tägl. 10:00 – 23:00</span></div>
+      <div class="b-row"><span class="b-label">Küche</span><span class="b-value">Tägl. à la minute</span></div>
+    </div>
+    <div class="b-card">
+      <div class="b-card-title">Salon & Metzgerei</div>
+      <div class="b-row"><span class="b-label">Salon</span><span class="b-value">Aachener Str. 28</span></div>
+      <div class="b-row"><span class="b-label">Metzgerei</span><span class="b-value">Aachener Str. 30</span></div>
+      <div class="b-row"><span class="b-label">Telefon</span><span class="b-value">+49 221 139 55 77</span></div>
+      <div class="b-row"><span class="b-label">Salon</span><span class="b-value">Tägl. 09:00 – Open End</span></div>
+      <div class="b-row"><span class="b-label">Metzgerei</span><span class="b-value">Tägl. 09:00 – 24:00</span></div>
+    </div>
+    <div class="b-card">
+      <div class="b-card-title">COCO & Anfahrt</div>
+      <div class="b-row"><span class="b-label">COCO Club</span><span class="b-value">Fr & Sa ab 22:00</span></div>
+      <div class="b-row"><span class="b-label">U-Bahn</span><span class="b-value">Moltkestr. / Rudolfplatz</span></div>
+      <div class="b-row"><span class="b-label">Linien</span><span class="b-value">U1 / U7 / U12</span></div>
+      <div class="b-row"><span class="b-label">Website</span><span class="b-value">salonschmitz.com</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Schmitz</div>
+  <div class="footer-copy">Bar · Metzgerei · Salon · Coco<br>Aachener Straße 28–34 · 50674 Köln</div>
+  <div class="footer-copy">© 2024 Schmitz Köln</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+</script>
+</body>
+</html>
