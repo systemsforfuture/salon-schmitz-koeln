@@ -3,410 +3,815 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Schmitz — Bar · Metzgerei · Salon · Köln</title>
+<title>Salon Schmitz | Köln — Belgisches Viertel</title>
+<meta name="description" content="Salon Schmitz — Bar · Metzgerei · Salon · COCO. Köln — Belgisches Viertel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #080A0C;
-    --bg2: #0C0E10;
-    --bg3: #101214;
-    --surface: #141618;
-    --border: rgba(80,160,200,0.14);
-    --blue: #3A8CB0;
-    --blue2: #5AAAD0;
-    --rose: #C05070;
-    --cream: #E8E0D0;
-    --text: #B0B8C0;
-    --muted: #586068;
-    --white: #F0EEE8;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+/* ===== RESET & VARIABLES ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0A0A0A;--bg-light:#111111;--bg-lighter:#141414;--bg-card:#1A1A1A;--bg-card-hover:#1F1F1F;
+  --text:#E8E4DF;--text-muted:#9A958E;--text-light:#C4BFB8;
+  --accent:#A6008C;--accent-light:#C840B0;--accent-dark:#7A0068;
+  --font-display:'Playfair Display',serif;--font-body:'DM Sans',sans-serif;
+  --transition-fast:.2s ease;--transition:.4s ease;--transition-slow:.6s ease;
+  --radius-sm:4px;--radius:8px;--radius-lg:12px;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.3);--shadow:0 4px 20px rgba(0,0,0,.4);--shadow-lg:0 8px 40px rgba(0,0,0,.5);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:var(--accent);color:var(--bg)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent);text-decoration:none;transition:color var(--transition-fast)}
+a:hover{color:var(--accent-light)}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-display);font-weight:400;line-height:1.2}
 
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 1.8rem 4rem;
-    display: flex; align-items: center; justify-content: space-between;
-    transition: all 0.4s;
-  }
-  nav.scrolled {
-    background: rgba(8,10,12,0.97); backdrop-filter: blur(20px);
-    padding: 1rem 4rem; border-bottom: 1px solid var(--border);
-  }
-  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; color: var(--white); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; }
-  .nav-sub { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
-  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-  .nav-links a { color: var(--text); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.3s; }
-  .nav-links a:hover { color: var(--blue2); }
-  .nav-cta { background: transparent; border: 1px solid var(--blue); color: var(--blue2); padding: 0.6rem 1.8rem; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; font-family: 'DM Sans', sans-serif; }
-  .nav-cta:hover { background: var(--blue); color: var(--bg); }
 
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    position: relative;
-    display: flex; align-items: center;
-    overflow: hidden;
-  }
-  .hero-bg {
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(ellipse at 70% 30%, rgba(58,140,176,0.09) 0%, transparent 50%),
-      radial-gradient(ellipse at 20% 80%, rgba(192,80,112,0.07) 0%, transparent 45%),
-      linear-gradient(140deg, #080A0C, #0C0E10, #080A0C);
-  }
-  /* Belgian Quarter grid */
-  .hero-grid {
-    position: absolute; inset: 0; opacity: 0.03;
-    background-image:
-      linear-gradient(rgba(90,170,208,1) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(90,170,208,1) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-  /* Big number watermark */
-  .hero-wm {
-    position: absolute; left: -2%;
-    top: 50%; transform: translateY(-50%);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 50vw; font-weight: 700;
-    color: rgba(58,140,176,0.03);
-    line-height: 1; pointer-events: none;
-    user-select: none;
-  }
-  .hero-content {
-    position: relative; z-index: 2;
-    padding: 0 4rem; padding-top: 8rem;
-    max-width: 1300px; width: 100%;
-  }
-  .hero-eyebrow {
-    display: flex; align-items: center; gap: 1rem;
-    margin-bottom: 2.5rem;
-  }
-  .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue2); }
-  .eyebrow-text { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
-  .hero-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(6rem, 14vw, 14rem);
-    font-weight: 300; line-height: 0.9;
-    color: var(--white); letter-spacing: -0.02em;
-    margin-bottom: 3rem;
-  }
-  .hero-bottom {
-    display: grid; grid-template-columns: 1fr 1fr 1fr;
-    gap: 2rem; align-items: end;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border);
-  }
-  .hero-bottom-desc { font-size: 0.9rem; color: var(--text); line-height: 1.85; font-weight: 300; }
-  .hero-bottom-meta { text-align: center; }
-  .hero-meta-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--blue2); font-weight: 600; line-height: 1; }
-  .hero-meta-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
-  .hero-bottom-cta { text-align: right; display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-end; }
-  .btn-primary { background: var(--blue); color: var(--bg); padding: 0.85rem 2.2rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; font-weight: 500; transition: all 0.3s; font-family: 'DM Sans', sans-serif; display: inline-block; }
-  .btn-primary:hover { background: var(--blue2); }
-  .btn-ghost { border: 1px solid rgba(200,210,220,0.2); color: var(--cream); padding: 0.85rem 2.2rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; font-family: 'DM Sans', sans-serif; display: inline-block; }
-  .btn-ghost:hover { border-color: var(--blue); color: var(--blue2); }
 
-  /* SECTIONS */
-  section { padding: 7rem 4rem; }
-  .section-tag { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--blue); margin-bottom: 1rem; }
-  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 4vw, 3.8rem); font-weight: 300; color: var(--white); line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.01em; }
-  .section-title .italic { font-style: italic; }
-  .section-sub { font-size: 0.95rem; color: var(--muted); max-width: 560px; line-height: 1.85; font-weight: 300; }
-  .divider { width: 40px; height: 1px; background: var(--blue); margin: 2rem 0; }
+/* ===== NAVIGATION ===== */
+.nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;transition:all var(--transition);background:transparent}
+.nav.scrolled{background:rgba(10,10,10,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:1rem 3rem;box-shadow:var(--shadow)}
+.nav-logo{font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:var(--text);letter-spacing:.05em;white-space:nowrap}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{color:var(--text-muted);font-size:.8rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;position:relative;padding-bottom:.3rem;transition:color var(--transition-fast)}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--accent);transition:width .3s ease}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:.5rem;z-index:1001}
+.nav-toggle span{width:24px;height:2px;background:var(--text);transition:all .3s;display:block}
+.mobile-nav{display:none;position:fixed;inset:0;background:rgba(10,10,10,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mobile-nav.active{display:flex}
+.mobile-nav a{color:var(--text);font-family:var(--font-display);font-size:1.8rem;font-weight:300;letter-spacing:.05em}
+.mobile-nav a:hover{color:var(--accent)}
 
-  /* VIER WELTEN */
-  .welten { background: var(--bg2); border-top: 1px solid var(--border); }
-  .welten-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    gap: 1.5px; margin-top: 3rem;
-  }
-  .welt-card {
-    background: var(--surface); padding: 3rem 2rem;
-    border-top: 2px solid transparent;
-    transition: all 0.3s;
-    cursor: pointer;
-  }
-  .welt-card:hover { border-top-color: var(--blue2); background: #181A1C; }
-  .welt-num { font-family: 'Cormorant Garamond', serif; font-size: 0.72rem; letter-spacing: 0.2em; color: var(--muted); margin-bottom: 1.5rem; }
-  .welt-icon { font-size: 2rem; margin-bottom: 1.2rem; display: block; }
-  .welt-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--white); font-weight: 300; margin-bottom: 0.5rem; }
-  .welt-address { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 1rem; }
-  .welt-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.5rem; }
-  .welt-hours { font-size: 0.78rem; color: var(--cream); background: rgba(58,140,176,0.08); border: 1px solid rgba(58,140,176,0.2); padding: 0.4rem 0.8rem; display: inline-block; }
+/* ===== HERO ===== */
+.hero{position:relative;height:100vh;min-height:700px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1400&q=80') center/cover no-repeat;transform:scale(1.05);animation:heroZoom 20s ease infinite alternate}
+@keyframes heroZoom{0%{transform:scale(1.05)}100%{transform:scale(1.12)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.3) 0%,rgba(10,10,10,.5) 40%,rgba(10,10,10,.85) 100%)}
+.hero-content{position:relative;text-align:center;max-width:800px;padding:0 2rem}
+.hero-sub{font-family:var(--font-body);font-size:.8rem;letter-spacing:.35em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;font-weight:500}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.8rem,7vw,5.5rem);font-weight:300;line-height:1.1;margin-bottom:1.5rem;color:var(--text)}
+.hero-title em{font-style:italic;color:var(--accent)}
+.hero-desc{font-size:1.05rem;color:var(--text-muted);max-width:550px;margin:0 auto 2.5rem;line-height:1.8;font-weight:300}
+.hero-cta{display:inline-block;padding:.9rem 2.8rem;border:1px solid var(--accent);color:var(--accent);font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;font-weight:500;transition:all var(--transition);position:relative;overflow:hidden}
+.hero-cta::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--accent);transition:left var(--transition);z-index:-1}
+.hero-cta:hover{color:var(--bg)}
+.hero-cta:hover::before{left:0}
+.hero-scroll{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--text-muted);font-size:.65rem;letter-spacing:.25em;text-transform:uppercase}
+.hero-scroll-line{width:1px;height:50px;background:linear-gradient(180deg,var(--accent),transparent);animation:scrollPulse 2s ease infinite}
+@keyframes scrollPulse{0%,100%{opacity:.3}50%{opacity:1}}
 
-  /* BAR SPEISEKARTE */
-  .bar-menu { background: var(--bg3); border-top: 1px solid var(--border); }
-  .bar-menu-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; max-width: 1200px; margin: 0 auto; align-items: start; }
-  .menu-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-  .menu-col-title { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--blue2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
-  .dish { padding: 0.75rem 0; border-bottom: 1px solid rgba(80,160,200,0.07); }
-  .dish:last-child { border-bottom: none; }
-  .dish-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-  .dish-name { font-size: 0.88rem; color: var(--cream); }
-  .dish-price { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--blue); white-space: nowrap; }
-  .dish-desc { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+/* ===== SECTION BASICS ===== */
+.section{padding:7rem 2rem}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;font-weight:600}
+.section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);font-weight:300;line-height:1.2;margin-bottom:1.5rem}
+.section-text{color:var(--text-muted);max-width:700px;line-height:1.9;font-size:.95rem;font-weight:300}
+.divider{width:60px;height:1px;background:var(--accent);margin:2rem 0}
+.section-center{text-align:center}
+.section-center .divider{margin:2rem auto}
+.section-center .section-text{margin:0 auto}
 
-  /* BELGISCHES VIERTEL */
-  .viertel { background: var(--bg2); border-top: 1px solid var(--border); }
-  .viertel-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; max-width: 1200px; margin: 0 auto; align-items: center; }
-  .viertel-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-style: italic; font-weight: 300; color: var(--cream); line-height: 1.5; padding-left: 1.5rem; border-left: 2px solid var(--blue); margin: 2rem 0; }
-  .viertel-features { display: flex; flex-direction: column; gap: 1.5px; margin-top: 2rem; }
-  .viertel-feature { background: var(--surface); padding: 1.5rem 2rem; display: flex; gap: 1.2rem; align-items: flex-start; }
-  .viertel-feature-icon { font-size: 1.3rem; flex-shrink: 0; }
-  .viertel-feature h4 { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--white); margin-bottom: 0.2rem; }
-  .viertel-feature p { font-size: 0.81rem; color: var(--muted); line-height: 1.6; }
+/* ===== HIGHLIGHTS ===== */
+.highlights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.highlight-card{background:var(--bg-card);border:1px solid rgba(255,255,255,.04);padding:2.5rem;transition:all var(--transition);position:relative;overflow:hidden}
+.highlight-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity var(--transition)}
+.highlight-card:hover{border-color:rgba(255,255,255,.08);transform:translateY(-5px);box-shadow:var(--shadow)}
+.highlight-card:hover::before{opacity:1}
+.highlight-icon{font-size:2rem;margin-bottom:1.5rem;display:block}
+.highlight-card h3{font-family:var(--font-display);font-size:1.4rem;font-weight:400;margin-bottom:.75rem}
+.highlight-card p{color:var(--text-muted);font-size:.9rem;line-height:1.7;font-weight:300}
 
-  /* ÖFFNUNGSZEITEN + KONTAKT */
-  .bottom { background: var(--bg); border-top: 1px solid var(--border); }
-  .bottom-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; max-width: 1200px; margin: 0 auto; }
-  .b-card { background: var(--surface); border: 1px solid var(--border); padding: 2.5rem; }
-  .b-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--blue2); margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
-  .b-row { display: flex; justify-content: space-between; padding: 0.55rem 0; border-bottom: 1px solid rgba(80,160,200,0.07); font-size: 0.87rem; }
-  .b-row:last-child { border-bottom: none; }
-  .b-label { color: var(--muted); }
-  .b-value { color: var(--cream); text-align: right; }
+/* ===== ABOUT ===== */
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem}
+.about-image{position:relative;aspect-ratio:4/5;overflow:hidden}
+.about-image img{width:100%;height:100%;object-fit:cover;transition:transform var(--transition-slow)}
+.about-image:hover img{transform:scale(1.05)}
+.about-image::after{content:'';position:absolute;inset:0;border:1px solid rgba(255,255,255,.06);pointer-events:none;margin:1rem;transition:margin var(--transition)}
+.about-image:hover::after{margin:.5rem}
+.about-text{padding:2rem 0}
+.about-text p{color:var(--text-muted);margin-bottom:1.5rem;line-height:1.9;font-weight:300}
 
-  footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 3rem 4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
-  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; color: var(--white); letter-spacing: 0.18em; text-transform: uppercase; }
-  .footer-copy { font-size: 0.76rem; color: var(--muted); line-height: 1.6; }
+/* ===== PARALLAX QUOTE ===== */
+.parallax-quote{position:relative;padding:8rem 2rem;text-align:center;overflow:hidden}
+.parallax-quote-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1400&q=80') center/cover no-repeat;filter:brightness(.3)}
+.parallax-quote-content{position:relative;max-width:700px;margin:0 auto}
+.parallax-quote-content blockquote{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:300;font-style:italic;line-height:1.5;color:var(--text)}
+.parallax-quote-content cite{display:block;margin-top:1.5rem;font-size:.85rem;color:var(--accent);font-style:normal;letter-spacing:.1em}
 
-  @media (max-width: 900px) {
-    nav { padding: 1.2rem 1.5rem; } nav.scrolled { padding: 0.8rem 1.5rem; }
-    .nav-links { display: none; }
-    section { padding: 5rem 1.5rem; }
-    .hero-content { padding: 0 1.5rem; padding-top: 7rem; }
-    .hero-title { font-size: 5rem; }
-    .hero-bottom, .welten-grid, .menu-cols, .viertel-grid, .bottom-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .bar-menu-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
-  }
+/* ===== MENU ===== */
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem}
+.menu-category h3{font-family:var(--font-display);font-size:1.8rem;font-weight:400;margin-bottom:2rem;padding-bottom:.75rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.03);transition:border-color var(--transition-fast)}
+.menu-item:hover{border-bottom-color:rgba(255,255,255,.08)}
+.menu-item-info{flex:1;padding-right:1rem}
+.menu-item-name{font-family:var(--font-display);font-size:1.1rem;font-weight:400;margin-bottom:.2rem}
+.menu-item-desc{font-size:.8rem;color:var(--text-muted);font-weight:300}
+.menu-item-price{font-family:var(--font-display);font-size:1.1rem;color:var(--accent);white-space:nowrap}
+.menu-note{text-align:center;margin-top:3rem;color:var(--text-muted);font-size:.85rem;font-style:italic}
+
+/* ===== GALLERY ===== */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:3rem}
+.gallery-item{position:relative;aspect-ratio:1;overflow:hidden;cursor:pointer}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform var(--transition-slow);filter:brightness(.85)}
+.gallery-item:hover img{transform:scale(1.1);filter:brightness(1)}
+.gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(10,10,10,.5) 100%);opacity:0;transition:opacity var(--transition)}
+.gallery-item:hover::after{opacity:1}
+.gallery-item:first-child{grid-column:span 2;aspect-ratio:2/1}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials{margin-top:4rem;display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
+.testimonial-card{background:var(--bg-card);border:1px solid rgba(255,255,255,.04);padding:2rem;position:relative}
+.testimonial-card::before{content:'“';font-family:var(--font-display);font-size:4rem;color:var(--accent);opacity:.3;position:absolute;top:.5rem;left:1rem;line-height:1}
+.testimonial-card p{color:var(--text-muted);font-size:.9rem;line-height:1.7;font-style:italic;padding-top:1.5rem}
+.testimonial-card cite{display:block;margin-top:1rem;font-size:.8rem;color:var(--accent);font-style:normal;letter-spacing:.05em}
+
+/* ===== CONTACT ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem}
+.contact-info{display:flex;flex-direction:column;gap:2rem}
+.contact-block{padding:1.5rem;background:var(--bg-card);border:1px solid rgba(255,255,255,.04);transition:border-color var(--transition-fast)}
+.contact-block:hover{border-color:rgba(255,255,255,.08)}
+.contact-block h3{font-family:var(--font-display);font-size:1.2rem;font-weight:400;margin-bottom:.5rem;color:var(--accent)}
+.contact-block p{color:var(--text-muted);font-size:.9rem;line-height:1.8;font-weight:300}
+.contact-map{aspect-ratio:1;border:1px solid rgba(255,255,255,.04);overflow:hidden}
+.contact-map iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(1) contrast(.8) brightness(.6);opacity:.7;transition:opacity var(--transition)}
+.contact-map:hover iframe{opacity:.9}
+
+/* ===== CTA BANNER ===== */
+.cta-banner{background:var(--bg-card);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);padding:5rem 2rem;text-align:center}
+.cta-banner h2{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;margin-bottom:1rem}
+.cta-banner p{color:var(--text-muted);max-width:500px;margin:0 auto 2rem;font-weight:300}
+.cta-banner .hero-cta{margin:0 auto}
+
+/* ===== FOOTER ===== */
+.footer{background:var(--bg);border-top:1px solid rgba(255,255,255,.04);padding:4rem 2rem 2rem}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem}
+.footer-brand{font-family:var(--font-display);font-size:1.8rem;font-weight:300;margin-bottom:1rem}
+.footer-brand span{color:var(--accent)}
+.footer-desc{color:var(--text-muted);font-size:.85rem;line-height:1.7;max-width:300px;font-weight:300}
+.footer-col h4{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;font-weight:600;font-family:var(--font-body)}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:.5rem}
+.footer-col ul a{color:var(--text-muted);font-size:.85rem;transition:color var(--transition-fast)}
+.footer-col ul a:hover{color:var(--accent)}
+.footer-bottom{max-width:1200px;margin:3rem auto 0;padding-top:2rem;border-top:1px solid rgba(255,255,255,.04);display:flex;justify-content:space-between;align-items:center}
+.footer-bottom p{color:var(--text-muted);font-size:.75rem}
+.footer-bottom-links{display:flex;gap:1.5rem;list-style:none}
+.footer-bottom-links a{color:var(--text-muted);font-size:.75rem}
+.footer-bottom-links a:hover{color:var(--accent)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:968px){
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+  .highlights-grid{grid-template-columns:1fr}
+  .about-split,.menu-grid,.contact-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-item:first-child{grid-column:span 1;aspect-ratio:1}
+  .testimonials{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:1rem;text-align:center}
+  .section{padding:4rem 1.5rem}
+  .parallax-quote{padding:5rem 1.5rem}
+}
+@media(max-width:480px){
+  .gallery-grid{grid-template-columns:1fr}
+  .nav{padding:1rem 1.5rem}
+  .hero-title{font-size:2.5rem}
+}
+
+/* ===== ANIMATIONS ===== */
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.fade-in-delay-1{transition-delay:.1s}
+.fade-in-delay-2{transition-delay:.2s}
+.fade-in-delay-3{transition-delay:.3s}
 </style>
 </head>
 <body>
 
-<nav id="nav">
-  <div>
-    <a href="#" class="nav-logo">Schmitz</a>
-    <div class="nav-sub">Bar · Metzgerei · Salon · Coco</div>
-  </div>
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo"><span>Salon Schmitz</span></a>
   <ul class="nav-links">
-    <li><a href="#welten">Konzepte</a></li>
-    <li><a href="#bar">Bar & Essen</a></li>
-    <li><a href="#kontakt">Kontakt</a></li>
+    <li><a href="#highlights">Highlights</a></li>
+    <li><a href="#about">Über uns</a></li>
+    <li><a href="#menu">Speisekarte</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#contact">Kontakt</a></li>
   </ul>
-  <a href="tel:+4922113289800" class="nav-cta">Reservierung</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#highlights" onclick="closeMobileNav()">Highlights</a>
+  <a href="#about" onclick="closeMobileNav()">Über uns</a>
+  <a href="#menu" onclick="closeMobileNav()">Speisekarte</a>
+  <a href="#gallery" onclick="closeMobileNav()">Galerie</a>
+  <a href="#contact" onclick="closeMobileNav()">Kontakt</a>
+</div>
 
-<!-- HERO -->
+<!-- Hero -->
 <section class="hero">
   <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-wm">S</div>
+  <div class="hero-overlay"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow">
-      <div class="eyebrow-dot"></div>
-      <div class="eyebrow-text">Belgisches Viertel · Aachener Straße · Köln</div>
-    </div>
-    <h1 class="hero-title">SCHMITZ</h1>
-    <div class="hero-bottom">
-      <p class="hero-bottom-desc">
-        Vier Welten unter einem Namen: Bar, Metzgerei, Salon und Coco. Das Schmitz-Universum ist das Herzstück des Belgischen Viertels — täglich geöffnet, immer lebendig, für alle Stimmungen.
-      </p>
-      <div>
-        <div class="hero-bottom-meta">
-          <div class="hero-meta-num">4</div>
-          <div class="hero-meta-label">Konzepte · 1 Adresse</div>
-        </div>
-        <div class="hero-bottom-meta" style="margin-top:1.5rem;">
-          <div class="hero-meta-num">tägl.</div>
-          <div class="hero-meta-label">Ab 09:00 Uhr</div>
-        </div>
-      </div>
-      <div class="hero-bottom-cta">
-        <a href="tel:+4922113289800" class="btn-primary">Bar reservieren</a>
-        <a href="#welten" class="btn-ghost">Alle Konzepte</a>
-      </div>
-    </div>
+    <p class="hero-sub">Köln — Belgisches Viertel</p>
+    <h1 class="hero-title"><em>Salon Schmitz</em></h1>
+    <p class="hero-desc">Salon Schmitz vereint Bar, Metzgerei, Salon und COCO auf der Aachener Straße — Kölns legendärster Treffpunkt im Belgischen Viertel seit über einem Jahrzehnt.</p>
+    <a href="#contact" class="hero-cta">Reservierung</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Entdecken</span>
+    <div class="hero-scroll-line"></div>
   </div>
 </section>
 
-<!-- VIER WELTEN -->
-<section class="welten" id="welten">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div class="section-tag">Das Universum</div>
-    <h2 class="section-title">Vier <span class="italic">Welten</span></h2>
-    <div class="welten-grid">
-      <div class="welt-card">
-        <div class="welt-num">01 / 04</div>
-        <span class="welt-icon">🍷</span>
+<!-- Highlights -->
+<section class="section" id="highlights">
+  <div class="section-inner section-center">
+    <p class="section-label">Unsere Highlights</p>
+    <h2 class="section-title">Was uns auszeichnet</h2>
+    <div class="divider"></div>
+    <div class="highlights-grid">
+      <div class="highlight-card">
+        <div class="highlight-icon">&#127860;</div>
+        <h3>Metzgerei</h3>
+        <p>Hausgemachtes Müsli, frische Croissants, Frühstück den ganzen Tag. Die Metzgerei ist das Herz von Schmitz — gemütlich, ehrlich, köstlich.</p>
+      </div>
+<div class="highlight-card">
+        <div class="highlight-icon">&#127864;</div>
         <h3>Bar Schmitz</h3>
-        <div class="welt-address">Aachener Str. 34 · +49 221 132 898</div>
-        <p>Brasserie und Cocktailbar in einem. Frisch zubereitete Küche à la minute, hochwertige Weine, hausgemachtes Eis und Sorbets. Der Treffpunkt des Viertels.</p>
-        <div class="welt-hours">Tägl. 10:00 – ca. 23:00</div>
+        <p>Cocktails, Kölsch und gute Musik. Die Bar ist der perfekte Ort für einen Abend unter Freunden — von After Work bis Late Night.</p>
       </div>
-      <div class="welt-card">
-        <div class="welt-num">02 / 04</div>
-        <span class="welt-icon">☕</span>
-        <h3>Salon Schmitz</h3>
-        <div class="welt-address">Aachener Str. 28 · +49 221 139 55 77</div>
-        <p>Café und Lounge im Stil der 1950er und 60er Jahre — dänische Designklassiker, deutsche Möbel, eine Atmosphäre, die man nicht vergisst. Für Frühstück bis Late Night.</p>
-        <div class="welt-hours">Tägl. 09:00 – Open End</div>
+<div class="highlight-card">
+        <div class="highlight-icon">&#10024;</div>
+        <h3>Salon & COCO</h3>
+        <p>Der Salon für gehobenes Dinner, das COCO für exklusive Events. Zwei Welten, ein unvergessliches Erlebnis.</p>
       </div>
-      <div class="welt-card">
-        <div class="welt-num">03 / 04</div>
-        <span class="welt-icon">🥩</span>
-        <h3>Metzgerei Schmitz</h3>
-        <div class="welt-address">Aachener Str. 30 · +49 221 139 55 77</div>
-        <p>Pâtisserie, Café und Take-Away. Hausgemachte Spezialitäten, frische Catering-Angebote und die beste Auswahl an Feinkost im Belgischen Viertel.</p>
-        <div class="welt-hours">Tägl. 09:00 – ca. 24:00</div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Parallax Quote -->
+<div class="parallax-quote">
+  <div class="parallax-quote-bg"></div>
+  <div class="parallax-quote-content">
+    <blockquote>Kulinarik ist die Kunst, aus den besten Zutaten unvergessliche Momente zu schaffen.</blockquote>
+    <cite>— Salon Schmitz</cite>
+  </div>
+</div>
+
+<!-- About -->
+<section class="section" id="about" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="about-split">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=800&q=80" alt="Salon Schmitz Interieur" loading="lazy">
       </div>
-      <div class="welt-card">
-        <div class="welt-num">04 / 04</div>
-        <span class="welt-icon">🎵</span>
-        <h3>COCO Schmitz</h3>
-        <div class="welt-address">Aachener Str. 28</div>
-        <p>Disco und Club im Untergeschoss. Konzerte, private Feiern und das beste Kölner Nachtleben — nur am Wochenende, immer ausverkauft.</p>
-        <div class="welt-hours">Fr & Sa ab 22:00</div>
+      <div class="about-text">
+        <p class="section-label">Über uns</p>
+        <h2 class="section-title">Unsere Geschichte</h2>
+        <div class="divider"></div>
+                <p>Salon Schmitz ist mehr als ein Restaurant — es ist ein Lebensgefühl. Seit über einem Jahrzehnt ist die Aachener Straße 28 der Treffpunkt für alle, die das Besondere suchen: von morgendlichem Müsli in der Metzgerei bis zum späten Cocktail in der Bar.</p>
+        <p>Das Konzept vereint verschiedene Welten unter einem Dach: Die Metzgerei Schmitz für Frühstück und Mittagessen, die Bar Schmitz für Drinks und Abendprogramm, den Salon für gehobenes Dinner und das COCO für exklusive Events.</p>
+        <p>Im Herzen des Belgischen Viertels gelegen, verkörpert Salon Schmitz den Kölner Zeitgeist wie kein anderer Ort. Retro-Chic trifft auf rheinische Lebensfreude — authentisch, laut, unvergesslich.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- BAR SPEISEKARTE -->
-<section class="bar-menu" id="bar">
-  <div class="bar-menu-grid">
+<!-- Menu -->
+<section class="section" id="menu">
+  <div class="section-inner">
+    <p class="section-label">Speisekarte</p>
+    <h2 class="section-title">Kulinarische Kompositionen</h2>
+    <div class="divider"></div>
+    <p class="section-text">Unsere Gerichte wechseln saisonal und werden stets mit den frischesten Zutaten zubereitet. Hier ein Auszug aus unserer Karte.</p>
+    <div class="menu-grid">
+      <div class="menu-category">
+        <h3>Vorspeisen</h3>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Schmitz Frühstück</div>
+            <div class="menu-item-desc">hausgemachtes Müsli mit frischen Früchten</div>
+          </div>
+          <span class="menu-item-price">€ 12</span>
+        </div>
+<div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Flammkuchen Classique</div>
+            <div class="menu-item-desc">mit Crème fraîche, Speck und Zwiebeln</div>
+          </div>
+          <span class="menu-item-price">€ 14</span>
+        </div>
+<div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Vitello Tonnato</div>
+            <div class="menu-item-desc">zartes Kalbfleisch mit Thunfischsauce</div>
+          </div>
+          <span class="menu-item-price">€ 16</span>
+        </div>
+<div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Burrata</div>
+            <div class="menu-item-desc">mit Tomaten, Basilikum und Pinienkernpesto</div>
+          </div>
+          <span class="menu-item-price">€ 15</span>
+        </div>
+
+      </div>
+      <div class="menu-category">
+        <h3>Hauptgerichte</h3>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Rheinischer Sauerbraten</div>
+            <div class="menu-item-desc">mit Rosinen, Pumpernickel und Kartoffelklößen</div>
+          </div>
+          <span class="menu-item-price">€ 24</span>
+        </div>
+<div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Schmitz Burger</div>
+            <div class="menu-item-desc">200g Bio-Rind mit Cheddar und Trüffelmayo</div>
+          </div>
+          <span class="menu-item-price">€ 19</span>
+        </div>
+<div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Wiener Schnitzel</div>
+            <div class="menu-item-desc">vom Kalb, mit Preiselbeeren und Kartoffelsalat</div>
+          </div>
+          <span class="menu-item-price">€ 26</span>
+        </div>
+<div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Pasta del Giorno</div>
+            <div class="menu-item-desc">täglich wechselnde Pasta-Kreation</div>
+          </div>
+          <span class="menu-item-price">€ 18</span>
+        </div>
+
+      </div>
+    </div>
+    <p class="menu-note">Alle Preise in Euro inkl. MwSt. Änderungen vorbehalten. Fragen Sie unser Team nach aktuellen Empfehlungen und Allergenen.</p>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="section" id="gallery" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <p class="section-label">Impressionen</p>
+    <h2 class="section-title">Galerie</h2>
+    <div class="divider"></div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Restaurant Interieur" loading="lazy"></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Kulinarisches Gericht" loading="lazy"></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&q=80" alt="Weinbegleitung" loading="lazy"></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Bar Bereich" loading="lazy"></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1550966871-3ed3cdb51f3a?w=600&q=80" alt="Gesellschaft" loading="lazy"></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=600&q=80" alt="Gericht Detail" loading="lazy"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section">
+  <div class="section-inner section-center">
+    <p class="section-label">Stimmen</p>
+    <h2 class="section-title">Was unsere Gäste sagen</h2>
+    <div class="divider"></div>
+    <div class="testimonials">
+      <div class="testimonial-card">
+        <p>Ein unvergessliches Erlebnis. Die Küche, der Service, die Atmosphäre — alles stimmte bis ins kleinste Detail. Wir kommen definitiv wieder.</p>
+        <cite>— Gast bei Salon Schmitz</cite>
+      </div>
+      <div class="testimonial-card">
+        <p>Selten so gut gegessen. Jeder Gang war ein kleines Kunstwerk. Die Weinbegleitung war perfekt abgestimmt. Absolute Empfehlung!</p>
+        <cite>— Gast bei Salon Schmitz</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Awards & Recognition -->
+<section class="section" style="background:var(--bg-light)">
+  <div class="section-inner section-center">
+    <p class="section-label">Auszeichnungen</p>
+    <h2 class="section-title">Anerkennung &amp; Qualität</h2>
+    <div class="divider"></div>
+    <p class="section-text">Unsere Leidenschaft für Perfektion wurde vielfach ausgezeichnet. Diese Anerkennungen motivieren uns täglich, noch besser zu werden.</p>
+    <div class="highlights-grid" style="margin-top:3rem">
+      <div class="highlight-card">
+        <div class="highlight-icon">&#127942;</div>
+        <h3>Ausgezeichnete Qualität</h3>
+        <p>Von renommierten Restaurantführern und Kritikern anerkannt. Unsere Küche steht für höchste Standards und kompromisslose Qualität bei jeder einzelnen Zubereitung.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">&#127793;</div>
+        <h3>Nachhaltige Küche</h3>
+        <p>Wir setzen auf regionale und saisonale Produkte von ausgewählten Erzeugern. Nachhaltigkeit ist für uns kein Trend, sondern Überzeugung und tägliche Praxis.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">&#128150;</div>
+        <h3>Gästezufriedenheit</h3>
+        <p>Das Lächeln unserer Gäste ist unsere größte Auszeichnung. Über 95% unserer Besucher empfehlen uns weiter — und viele werden zu Stammgästen auf Lebenszeit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team Section -->
+<section class="section">
+  <div class="section-inner">
+    <div class="about-split" style="margin-top:0">
+      <div class="about-text">
+        <p class="section-label">Unser Team</p>
+        <h2 class="section-title">Die Menschen hinter dem Erlebnis</h2>
+        <div class="divider"></div>
+        <p>Hinter jedem großartigen Gericht steht ein engagiertes Team von Profis, die ihre Leidenschaft zum Beruf gemacht haben. Unsere Köche, Sommeliers und Service-Mitarbeiter arbeiten Hand in Hand, um Ihnen ein unvergessliches Erlebnis zu bieten.</p>
+        <p>Von der sorgfältigen Auswahl der Zutaten über die kreative Zubereitung in der Küche bis hin zum aufmerksamen Service am Tisch — jedes Detail zählt. Unser Team vereint jahrelange Erfahrung mit frischer Kreativität und aufrichtiger Gastfreundschaft.</p>
+        <p>Wir glauben daran, dass wahre Gastronomie ein Zusammenspiel aus Handwerk, Herzlichkeit und der unerschütterlichen Liebe zum Detail ist. Jeder einzelne Mitarbeiter trägt dazu bei, dass Ihr Besuch bei uns zu etwas Besonderem wird und unvergesslich bleibt.</p>
+      </div>
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=800&q=80" alt="Unser Küchenteam" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Philosophy Section -->
+<section class="section" style="background:var(--bg-light)">
+  <div class="section-inner section-center">
+    <p class="section-label">Philosophie</p>
+    <h2 class="section-title">Unsere Werte</h2>
+    <div class="divider"></div>
+    <div class="highlights-grid" style="margin-top:3rem">
+      <div class="highlight-card">
+        <div class="highlight-icon">&#127860;</div>
+        <h3>Handwerk &amp; Tradition</h3>
+        <p>Wir ehren die großen Traditionen der Kochkunst und verbinden sie mit zeitgemäßen Techniken. Jedes Gericht wird mit handwerklicher Präzision und tiefstem Respekt vor den Zutaten zubereitet. Die Verbindung von Altem und Neuem ist der Kern unserer kulinarischen Identität.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">&#127807;</div>
+        <h3>Saisonalität &amp; Frische</h3>
+        <p>Unsere Speisekarte folgt dem Rhythmus der Natur. Wir beziehen unsere Zutaten von ausgewählten regionalen Erzeugern und internationalen Spezialisten, die dieselbe Leidenschaft für Qualität teilen. So garantieren wir stets die bestmögliche Frische und den intensivsten Geschmack.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">&#10024;</div>
+        <h3>Gastfreundschaft</h3>
+        <p>Bei uns sind Sie nicht nur Gast — Sie sind Teil eines Erlebnisses. Unser Service ist aufmerksam ohne aufdringlich zu sein, kompetent und herzlich zugleich. Wir möchten, dass Sie sich bei uns wie zu Hause fühlen, nur besser — verwöhnt, inspiriert und vollkommen zufrieden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Events Section -->
+<section class="section">
+  <div class="section-inner">
+    <p class="section-label">Veranstaltungen</p>
+    <h2 class="section-title">Private Events &amp; besondere Anlässe</h2>
+    <div class="divider"></div>
+    <p class="section-text">Ob Geburtstag, Firmenevent, Hochzeit oder Jubiläum — wir gestalten Ihren besonderen Anlass zu einem unvergesslichen Erlebnis. Unser erfahrenes Event-Team kümmert sich um jedes Detail.</p>
+    <div class="highlights-grid" style="margin-top:3rem">
+      <div class="highlight-card">
+        <div class="highlight-icon">&#127881;</div>
+        <h3>Private Dinner</h3>
+        <p>Exklusive Abende in privatem Rahmen mit individuell zusammengestelltem Menü. Wir erstellen Ihnen ein maßgeschneidertes Konzept, das Ihren Vorstellungen in jeder Hinsicht entspricht und Ihre Gäste begeistert.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">&#128188;</div>
+        <h3>Firmenevents</h3>
+        <p>Beeindrucken Sie Ihre Geschäftspartner und Mitarbeiter mit einem kulinarischen Event der Extraklasse. Von der Produktpräsentation bis zum Jahresabschluss — wir schaffen den perfekten Rahmen für Ihren geschäftlichen Erfolg.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">&#128141;</div>
+        <h3>Besondere Anlässe</h3>
+        <p>Hochzeiten, Verlobungen, runde Geburtstage — die wichtigsten Momente im Leben verdienen einen besonderen Rahmen. Lassen Sie uns gemeinsam einen unvergesslichen Tag planen, der noch lange in Erinnerung bleibt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Seasonal Menu Teaser -->
+<section class="section" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="about-split" style="margin-top:0">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80" alt="Saisonale Küche" loading="lazy">
+      </div>
+      <div class="about-text">
+        <p class="section-label">Saison</p>
+        <h2 class="section-title">Aktuelle Saison-Highlights</h2>
+        <div class="divider"></div>
+        <p>Der Frühling bringt frische Aromen und neue Inspirationen auf unsere Karte. Entdecken Sie unsere aktuellen Saison-Highlights: von zartem Spargel über duftenden Bärlauch bis hin zu den ersten Erdbeeren des Jahres — alles frisch von ausgesuchten regionalen Erzeugern.</p>
+        <p>Unser Küchenchef lässt sich von den besten Produkten der Saison inspirieren und kreiert daraus Gerichte, die den Geschmack des Frühlings perfekt einfangen. Jedes Gericht erzählt eine Geschichte von Terroir, Handwerk und Leidenschaft für das Kochen.</p>
+        <p>Fragen Sie bei Ihrer Reservierung nach unseren aktuellen Empfehlungen und dem saisonalen Degustationsmenü. Wir beraten Sie gerne persönlich und stellen Ihnen ein individuelles Menü zusammen, das genau zu Ihrem Anlass und Ihren Vorlieben passt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Wine & Drinks Section -->
+<section class="section">
+  <div class="section-inner">
+    <div class="about-split" style="margin-top:0">
+      <div class="about-text">
+        <p class="section-label">Weinkarte &amp; Getränke</p>
+        <h2 class="section-title">Erlesene Tropfen für jeden Anlass</h2>
+        <div class="divider"></div>
+        <p>Unsere Weinkarte ist das Ergebnis jahrelanger Leidenschaft und sorgfältiger Auswahl. Von kraftvollen Rotweinen aus dem Bordeaux über elegante Burgunderweine bis hin zu spritzigen Rieslingen von der Mosel — wir bieten für jeden Geschmack und jeden Anlass den perfekten Tropfen. Unsere Sommeliers beraten Sie gerne persönlich und finden die ideale Begleitung zu Ihrem Menü.</p>
+        <p>Neben unserer umfangreichen Weinkarte bieten wir auch eine exklusive Auswahl an Champagnern, Digestifs und alkoholfreien Kreationen. Unsere hausgemachten Limonaden und die sorgfältig ausgewählten Mineralwasser runden das Getränkeangebot ab. Fragen Sie nach unserer aktuellen Empfehlung des Hauses — unsere Sommeliers überraschen Sie gerne mit einem besonderen Tropfen, der perfekt zur Saison und zu Ihrer Menüauswahl passt.</p>
+        <p>Für besondere Anlässe bieten wir auch eine individuelle Weinbegleitung an: Zu jedem Gang Ihres Menüs wählen unsere Experten den passenden Wein aus und erklären Ihnen die Besonderheiten jedes einzelnen Tropfens. Ein Erlebnis, das Ihren Gaumen auf eine ganz eigene Reise mitnimmt und die Aromen jedes Gerichts auf einzigartige Weise unterstreicht und ergänzt.</p>
+      </div>
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=800&q=80" alt="Weinauswahl" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Location & Atmosphere -->
+<section class="section" style="background:var(--bg-light)">
+  <div class="section-inner section-center">
+    <p class="section-label">Atmosphäre</p>
+    <h2 class="section-title">Ein Ort, der alle Sinne anspricht</h2>
+    <div class="divider"></div>
+    <p class="section-text" style="margin:0 auto 3rem">Die Atmosphäre eines Restaurants ist ebenso wichtig wie die Küche selbst. Bei uns haben wir einen Raum geschaffen, der Eleganz und Behaglichkeit vereint — ein Ort, an dem Sie den Alltag hinter sich lassen und den Moment genießen können.</p>
+    <div class="highlights-grid">
+      <div class="highlight-card">
+        <div class="highlight-icon">&#128161;</div>
+        <h3>Stimmungsvolles Licht</h3>
+        <p>Warmes, gedämpftes Licht schafft eine intime Atmosphäre, die zum Verweilen einlädt. Jeder Tisch wird individuell beleuchtet, um eine private und zugleich einladende Stimmung zu erzeugen, die das Dining-Erlebnis perfekt unterstreicht und Ihre Sinne anspricht.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">&#127925;</div>
+        <h3>Dezente Klänge</h3>
+        <p>Eine sorgfältig zusammengestellte musikalische Untermalung begleitet Ihren Abend dezent und stilvoll. Die Lautstärke ist so gewählt, dass Sie sich in Ruhe unterhalten können, während die Musik die besondere Atmosphäre unseres Hauses unterstreicht und verstärkt.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">&#127803;</div>
+        <h3>Edles Design</h3>
+        <p>Von der Einrichtung über das Geschirr bis hin zu den Servietten — jedes Detail ist mit Sorgfalt ausgewählt. Hochwertige Materialien, zeitloses Design und eine harmonische Farbgebung schaffen ein Ambiente, das die kulinarischen Kreationen perfekt in Szene setzt und begleitet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section">
+  <div class="section-inner">
+    <p class="section-label">Häufig gestellte Fragen</p>
+    <h2 class="section-title">Gut zu wissen</h2>
+    <div class="divider"></div>
+    <div class="menu-grid" style="margin-top:2rem">
+      <div class="menu-category" style="border:none">
+        <div class="menu-item" style="flex-direction:column;align-items:flex-start;gap:.5rem;padding:1.5rem 0">
+          <div class="menu-item-name" style="color:var(--accent)">Ist eine Reservierung erforderlich?</div>
+          <div class="menu-item-desc" style="font-size:.9rem;line-height:1.7">Wir empfehlen dringend eine Reservierung, insbesondere am Wochenende und an Feiertagen. So können wir sicherstellen, dass Ihr Tisch bereitsteht und wir alles für Ihren perfekten Abend vorbereiten können. Kontaktieren Sie uns telefonisch oder per E-Mail für Ihre Reservierung.</div>
+        </div>
+        <div class="menu-item" style="flex-direction:column;align-items:flex-start;gap:.5rem;padding:1.5rem 0">
+          <div class="menu-item-name" style="color:var(--accent)">Gibt es einen Dresscode?</div>
+          <div class="menu-item-desc" style="font-size:.9rem;line-height:1.7">Wir bitten um gepflegte, elegante Kleidung, die dem Anlass und unserem Ambiente entspricht. Smart Casual ist in den meisten Bereichen willkommen. Für besondere Anlässe empfehlen wir Business-Attire oder elegantere Garderobe, die den besonderen Charakter Ihres Abends unterstreicht.</div>
+        </div>
+        <div class="menu-item" style="flex-direction:column;align-items:flex-start;gap:.5rem;padding:1.5rem 0">
+          <div class="menu-item-name" style="color:var(--accent)">Werden Allergien berücksichtigt?</div>
+          <div class="menu-item-desc" style="font-size:.9rem;line-height:1.7">Selbstverständlich. Bitte teilen Sie uns bei Ihrer Reservierung Allergien und Unverträglichkeiten mit. Unser Küchenteam erstellt Ihnen gerne ein angepasstes Menü, das Ihre Bedürfnisse berücksichtigt, ohne Kompromisse bei Geschmack und Qualität einzugehen.</div>
+        </div>
+      </div>
+      <div class="menu-category" style="border:none">
+        <div class="menu-item" style="flex-direction:column;align-items:flex-start;gap:.5rem;padding:1.5rem 0">
+          <div class="menu-item-name" style="color:var(--accent)">Gibt es Parkmöglichkeiten?</div>
+          <div class="menu-item-desc" style="font-size:.9rem;line-height:1.7">In unmittelbarer Nähe finden Sie ausreichend Parkmöglichkeiten. Fragen Sie bei Ihrer Reservierung nach Details zu Parkservice oder nahegelegenen Parkhäusern, um eine stressfreie Anreise zu gewährleisten und Ihren Abend entspannt zu beginnen.</div>
+        </div>
+        <div class="menu-item" style="flex-direction:column;align-items:flex-start;gap:.5rem;padding:1.5rem 0">
+          <div class="menu-item-name" style="color:var(--accent)">Kann man Gutscheine kaufen?</div>
+          <div class="menu-item-desc" style="font-size:.9rem;line-height:1.7">Ja, wir bieten elegante Geschenkgutscheine in verschiedenen Werten an — das perfekte Geschenk für jeden Anlass. Ob zum Geburtstag, Jubiläum oder einfach als besondere Überraschung: Ein Gutschein für ein kulinarisches Erlebnis in unserem Haus ist immer willkommen.</div>
+        </div>
+        <div class="menu-item" style="flex-direction:column;align-items:flex-start;gap:.5rem;padding:1.5rem 0">
+          <div class="menu-item-name" style="color:var(--accent)">Sind Kinder willkommen?</div>
+          <div class="menu-item-desc" style="font-size:.9rem;line-height:1.7">Kinder sind bei uns herzlich willkommen. Auf Wunsch erstellen wir gerne ein kindgerechtes Menü. Bitte informieren Sie uns bei der Reservierung, damit wir alles für Ihren Besuch mit der ganzen Familie optimal vorbereiten und einen geeigneten Tisch reservieren können.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Additional Gallery Row -->
+<section class="section" style="padding:3rem 2rem">
+  <div class="section-inner">
+    <div class="gallery-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="gallery-item" style="aspect-ratio:16/9;grid-column:span 2"><img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&q=80" alt="Küche in Aktion" loading="lazy"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80" alt="Dessert" loading="lazy"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=80" alt="Gericht Detail" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Process Section -->
+<section class="section" style="background:var(--bg-light);padding:5rem 2rem">
+  <div class="section-inner section-center">
+    <p class="section-label">Unser Prozess</p>
+    <h2 class="section-title">Vom Markt auf Ihren Teller</h2>
+    <div class="divider"></div>
+    <div class="highlights-grid" style="margin-top:3rem;grid-template-columns:repeat(4,1fr)">
+      <div class="highlight-card" style="text-align:center">
+        <div style="font-family:var(--font-display);font-size:3rem;color:var(--accent);opacity:.5;margin-bottom:1rem">01</div>
+        <h3 style="font-size:1.1rem">Auswahl</h3>
+        <p style="font-size:.85rem">Jeden Morgen wählen wir die frischesten und besten Zutaten von unseren vertrauenswürdigen regionalen Lieferanten und dem lokalen Markt aus.</p>
+      </div>
+      <div class="highlight-card" style="text-align:center">
+        <div style="font-family:var(--font-display);font-size:3rem;color:var(--accent);opacity:.5;margin-bottom:1rem">02</div>
+        <h3 style="font-size:1.1rem">Kreation</h3>
+        <p style="font-size:.85rem">Unser Küchenchef entwickelt aus den besten Produkten des Tages einzigartige Kreationen, die saisonale Aromen perfekt einfangen und zur Geltung bringen.</p>
+      </div>
+      <div class="highlight-card" style="text-align:center">
+        <div style="font-family:var(--font-display);font-size:3rem;color:var(--accent);opacity:.5;margin-bottom:1rem">03</div>
+        <h3 style="font-size:1.1rem">Zubereitung</h3>
+        <p style="font-size:.85rem">Mit handwerklicher Präzision und modernsten Techniken werden unsere Gerichte frisch zubereitet — jeder Teller ist ein Unikat mit individueller Note.</p>
+      </div>
+      <div class="highlight-card" style="text-align:center">
+        <div style="font-family:var(--font-display);font-size:3rem;color:var(--accent);opacity:.5;margin-bottom:1rem">04</div>
+        <h3 style="font-size:1.1rem">Genuss</h3>
+        <p style="font-size:.85rem">Perfekt angerichtet kommt das Gericht auf Ihren Tisch — begleitet von der passenden Weinempfehlung und einem aufmerksamen, herzlichen Service.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter/Closing -->
+<section class="section section-center" style="padding:5rem 2rem">
+  <div class="section-inner">
+    <p class="section-label">Bleiben Sie informiert</p>
+    <h2 class="section-title">Neuigkeiten &amp; Empfehlungen</h2>
+    <div class="divider" style="margin:2rem auto"></div>
+    <p class="section-text" style="margin:0 auto 2rem">Folgen Sie uns auf Social Media, um keine Neuigkeiten zu verpassen. Von saisonalen Menü-Updates über besondere Events bis hin zu exklusiven Einblicken hinter die Kulissen unserer Küche.</p>
+    <a href="#contact" class="hero-cta">Kontakt aufnehmen</a>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<div class="cta-banner">
+  <h2>Ihr Tisch wartet</h2>
+  <p>Reservieren Sie jetzt Ihren Platz und erleben Sie einen unvergesslichen Abend bei Salon Schmitz.</p>
+  <a href="#contact" class="hero-cta">Jetzt reservieren</a>
+</div>
+
+<!-- Contact -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <p class="section-label">Kontakt</p>
+    <h2 class="section-title">Besuchen Sie uns</h2>
+    <div class="divider"></div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-block">
+          <h3>Adresse</h3>
+          <p>Aachener Straße 28<br>50674 Köln</p>
+        </div>
+        <div class="contact-block">
+          <h3>Reservierung</h3>
+          <p>Telefon: (0221) 92299594<br>E-Mail: post@salonschmitz.com</p>
+        </div>
+        <div class="contact-block">
+          <h3>Öffnungszeiten</h3>
+          <p>Montag – Sonntag: 09:00 – 01:00 Uhr<br>Küche bis 23:00 Uhr<br><em style="color:var(--accent);font-size:.8rem">[VERIFIZIEREN — Öffnungszeiten vor Besuch bestätigen]</em></p>
+        </div>
+        <div class="contact-block">
+          <h3>Online</h3>
+          <p><a href="https://salonschmitz.com" target="_blank" rel="noopener">Offizielle Website besuchen &rarr;</a></p>
+        </div>
+      </div>
+      <div class="contact-map">
+        <iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=Aachener+Straße+28,+50674+Köln&zoom=15" allowfullscreen loading="lazy" title="Karte Salon Schmitz"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
     <div>
-      <div class="section-tag">Bar Schmitz</div>
-      <h2 class="section-title">Küche &<br><span class="italic">Cocktails</span></h2>
-      <div class="divider"></div>
-      <p class="section-sub">
-        In der Bar Schmitz wird frisch und à la minute gekocht. Die Küche ist ganzjährig geöffnet, die Karte wechselt saisonal. Dazu eine kuratierte Weinkarte und klassische wie moderne Cocktails.
-      </p>
+      <div class="footer-brand"><span>Salon Schmitz</span></div>
+      <p class="footer-desc">Bar · Metzgerei · Salon · COCO. Köln — Belgisches Viertel.</p>
     </div>
-    <div class="menu-cols">
-      <div>
-        <div class="menu-col-title">Essen</div>
-        <div class="dish">
-          <div class="dish-row"><span class="dish-name">Steak Frites</span><span class="dish-price">€ 22</span></div>
-          <div class="dish-desc">Entrecôte, hausgemachte Sauce, Pommes</div>
-        </div>
-        <div class="dish">
-          <div class="dish-row"><span class="dish-name">Croque Monsieur</span><span class="dish-price">€ 12</span></div>
-          <div class="dish-desc">Schinken, Gruyère, Béchamel</div>
-        </div>
-        <div class="dish">
-          <div class="dish-row"><span class="dish-name">Salade Niçoise</span><span class="dish-price">€ 14</span></div>
-          <div class="dish-desc">Thunfisch, Ei, Oliven, Vinaigrette</div>
-        </div>
-        <div class="dish">
-          <div class="dish-row"><span class="dish-name">Hausgemachtes Eis</span><span class="dish-price">€ 6</span></div>
-          <div class="dish-desc">Saisonal, auch laktosefrei verfügbar</div>
-        </div>
-      </div>
-      <div>
-        <div class="menu-col-title">Trinken</div>
-        <div class="dish">
-          <div class="dish-row"><span class="dish-name">Negroni</span><span class="dish-price">€ 12</span></div>
-          <div class="dish-desc">Gin, Campari, Vermouth Rosso</div>
-        </div>
-        <div class="dish">
-          <div class="dish-row"><span class="dish-name">Aperol Spritz</span><span class="dish-price">€ 9</span></div>
-          <div class="dish-desc">Aperol, Prosecco, Soda, Orange</div>
-        </div>
-        <div class="dish">
-          <div class="dish-row"><span class="dish-name">Weinempfehlung</span><span class="dish-price">ab € 7</span></div>
-          <div class="dish-desc">Glas-Empfehlung, täglich wechselnd</div>
-        </div>
-        <div class="dish">
-          <div class="dish-row"><span class="dish-name">Kölsch vom Fass</span><span class="dish-price">€ 3.80</span></div>
-          <div class="dish-desc">0,2l · das einzig wahre Kölner Bier</div>
-        </div>
-      </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#highlights">Highlights</a></li>
+        <li><a href="#about">Über uns</a></li>
+        <li><a href="#menu">Speisekarte</a></li>
+        <li><a href="#gallery">Galerie</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <ul>
+        <li><a href="tel:(0221) 92299594">(0221) 92299594</a></li>
+        <li><a href="mailto:post@salonschmitz.com">post@salonschmitz.com</a></li>
+        <li><a href="https://salonschmitz.com" target="_blank" rel="noopener">Website</a></li>
+      </ul>
     </div>
   </div>
-</section>
-
-<!-- BELGISCHES VIERTEL -->
-<section class="viertel">
-  <div class="viertel-grid">
-    <div>
-      <div class="section-tag">Standort</div>
-      <h2 class="section-title">Das Belgische<br><span class="italic">Viertel</span></h2>
-      <div class="divider"></div>
-      <p class="section-sub">
-        Das Schmitz-Universum ist das Herzstück des Belgischen Viertels — dem kreativsten, lebhaftesten Stadtteil Kölns. Boutiquen, Galerien, Cafés und das beste Nachtleben der Stadt sind hier zu Hause.
-      </p>
-      <div class="viertel-quote">
-        „Das Schmitz ist nicht ein Ort in Köln — es ist Köln."
-      </div>
-    </div>
-    <div class="viertel-features">
-      <div class="viertel-feature">
-        <div class="viertel-feature-icon">📍</div>
-        <div>
-          <h4>Mitten im Viertel</h4>
-          <p>Aachener Straße 28–34, direkt im Herzen des Belgischen Viertels — fußläufig von überall im Innenstadtring erreichbar.</p>
-        </div>
-      </div>
-      <div class="viertel-feature">
-        <div class="viertel-feature-icon">🚇</div>
-        <div>
-          <h4>Perfekte Anbindung</h4>
-          <p>U-Bahn Moltkestraße oder Rudolfplatz (U1/U7/U12) — 3 Minuten Fußweg. Fahrrad-Abstellplätze direkt vor der Tür.</p>
-        </div>
-      </div>
-      <div class="viertel-feature">
-        <div class="viertel-feature-icon">🌟</div>
-        <div>
-          <h4>Kölner Institution</h4>
-          <p>Seit Jahrzehnten ist das Schmitz ein fester Bestandteil des Kölner Kulturlebens. Hier trifft sich das Viertel — morgens wie nachts.</p>
-        </div>
-      </div>
-    </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Salon Schmitz. Alle Rechte vorbehalten.</p>
+    <ul class="footer-bottom-links">
+      <li><a href="#">Impressum</a></li>
+      <li><a href="#">Datenschutz</a></li>
+    </ul>
   </div>
-</section>
-
-<!-- BOTTOM -->
-<section class="bottom" id="kontakt">
-  <div class="bottom-grid">
-    <div class="b-card">
-      <div class="b-card-title">Bar Schmitz</div>
-      <div class="b-row"><span class="b-label">Adresse</span><span class="b-value">Aachener Str. 34, 50674 Köln</span></div>
-      <div class="b-row"><span class="b-label">Telefon</span><span class="b-value">+49 221 132 898</span></div>
-      <div class="b-row"><span class="b-label">Öffnungszeiten</span><span class="b-value">Tägl. 10:00 – 23:00</span></div>
-      <div class="b-row"><span class="b-label">Küche</span><span class="b-value">Tägl. à la minute</span></div>
-    </div>
-    <div class="b-card">
-      <div class="b-card-title">Salon & Metzgerei</div>
-      <div class="b-row"><span class="b-label">Salon</span><span class="b-value">Aachener Str. 28</span></div>
-      <div class="b-row"><span class="b-label">Metzgerei</span><span class="b-value">Aachener Str. 30</span></div>
-      <div class="b-row"><span class="b-label">Telefon</span><span class="b-value">+49 221 139 55 77</span></div>
-      <div class="b-row"><span class="b-label">Salon</span><span class="b-value">Tägl. 09:00 – Open End</span></div>
-      <div class="b-row"><span class="b-label">Metzgerei</span><span class="b-value">Tägl. 09:00 – 24:00</span></div>
-    </div>
-    <div class="b-card">
-      <div class="b-card-title">COCO & Anfahrt</div>
-      <div class="b-row"><span class="b-label">COCO Club</span><span class="b-value">Fr & Sa ab 22:00</span></div>
-      <div class="b-row"><span class="b-label">U-Bahn</span><span class="b-value">Moltkestr. / Rudolfplatz</span></div>
-      <div class="b-row"><span class="b-label">Linien</span><span class="b-value">U1 / U7 / U12</span></div>
-      <div class="b-row"><span class="b-label">Website</span><span class="b-value">salonschmitz.com</span></div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-logo">Schmitz</div>
-  <div class="footer-copy">Bar · Metzgerei · Salon · Coco<br>Aachener Straße 28–34 · 50674 Köln</div>
-  <div class="footer-copy">© 2024 Schmitz Köln</div>
 </footer>
 
 <script>
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+// Navbar scroll
+const nav=document.getElementById('nav');
+let lastScroll=0;
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>80);
+});
+
+// Mobile nav
+const toggle=document.getElementById('navToggle');
+const mobileNav=document.getElementById('mobileNav');
+toggle.addEventListener('click',()=>{
+  mobileNav.classList.toggle('active');
+  const spans=toggle.querySelectorAll('span');
+  if(mobileNav.classList.contains('active')){
+    spans[0].style.transform='rotate(45deg) translate(5px,5px)';
+    spans[1].style.opacity='0';
+    spans[2].style.transform='rotate(-45deg) translate(5px,-5px)';
+  }else{
+    spans[0].style.transform='none';
+    spans[1].style.opacity='1';
+    spans[2].style.transform='none';
+  }
+});
+function closeMobileNav(){
+  mobileNav.classList.remove('active');
+  const spans=toggle.querySelectorAll('span');
+  spans[0].style.transform='none';
+  spans[1].style.opacity='1';
+  spans[2].style.transform='none';
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    const t=document.querySelector(this.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+// Intersection Observer for fade-in
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.highlight-card,.menu-category,.gallery-item,.contact-block,.testimonial-card,.about-image,.about-text').forEach((el,i)=>{
+  el.classList.add('fade-in');
+  if(i%3===1)el.classList.add('fade-in-delay-1');
+  if(i%3===2)el.classList.add('fade-in-delay-2');
+  obs.observe(el);
+});
+
+// Parallax effect
+window.addEventListener('scroll',()=>{
+  const q=document.querySelector('.parallax-quote-bg');
+  if(q){
+    const r=q.parentElement.getBoundingClientRect();
+    if(r.top<window.innerHeight&&r.bottom>0){
+      q.style.transform='translateY('+(r.top*0.3)+'px)';
+    }
+  }
+});
+
+// Counter animation for stats
+function animateValue(el,start,end,duration){
+  let startTime=null;
+  function animation(currentTime){
+    if(!startTime)startTime=currentTime;
+    const progress=Math.min((currentTime-startTime)/duration,1);
+    el.textContent=Math.floor(progress*(end-start)+start);
+    if(progress<1)requestAnimationFrame(animation);
+  }
+  requestAnimationFrame(animation);
+}
 </script>
 </body>
 </html>
